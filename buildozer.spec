@@ -1,18 +1,14 @@
 [app]
-
-title = Envoi Email
+title = Envoie Email
 package.name = envoiemail
-package.domain = org.lamara
+package.domain = org.example
 
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 
-version = 1.0
+version = 0.1
 
-requirements = python3,kivy==2.3.0,kivymd==1.2.0,pillow,sdl2_ttf==2.0.15
-
-icon.filename = %(source.dir)s/icon.png
-
+requirements = python3,kivy==2.2.1,kivymd==1.1.1,sqlite3,pillow,pygments
 
 orientation = portrait
 fullscreen = 0
@@ -29,5 +25,6 @@ p4a.branch = v2024.01.21
 [buildozer]
 log_level = 2
 warn_on_root = 1
+
 
 
