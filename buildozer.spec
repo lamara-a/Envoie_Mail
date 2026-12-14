@@ -13,6 +13,7 @@ requirements = python3,kivy==2.3.0,kivymd==1.2.0,pillow,sdl2_ttf==2.0.15
 
 icon.filename = %(source.dir)s/icon.png
 
+
 orientation = portrait
 fullscreen = 0
 
