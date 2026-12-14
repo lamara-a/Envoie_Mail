@@ -110,6 +110,10 @@ class GmailApp(MDApp):
     fichier = None
 
     def build(self):
+        self.icon = "icon.png"
+        self.gestionnaire = MDFileManager(
+            exit_manager=self.fermer_fichiers,
+            select_path=self.choisir_fichier,
         self.gestionnaire = MDFileManager(
             exit_manager=self.fermer_fichiers,
             select_path=self.choisir_fichier,
