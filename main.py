@@ -16,100 +16,96 @@ MOT_DE_PASSE_APP = "iyuy ybmz uftt tutm"    # mot de passe d'application ("    #
 KV = """
 MDBoxLayout:
     orientation: "vertical"
-    padding: "20dp"
-    spacing: "14dp"
-    #adaptive_height: True
- #   spacing: "10dp"
-    MDIcon:
-        icon: "email"
-        pos_hint: {"centre_x": .5, "center_y": .5}
+    md_bg_color: app.theme_cls.bg_normal
 
-    MDLabel:
-        text: "Envoi d'e-mail (Gmail)"
-        font_style: "H5"
-        theme_text_color: "Custom"
-        text_color: "green"
-        size_hint_y: None
-        height: self.texture_size[1]
+    MDTopAppBar:
+        id: barre
+        title: "Envoi d'e-mail"
+        left_action_items: [["email", lambda x: None]]
+        right_action_items: [["paperclip", lambda x: app.ouvrir_fichiers()], ["theme-light-dark", lambda x: app.changer_theme()]]
+        elevation: 2
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: "20dp"
+        spacing: "14dp"
+        md_bg_color: app.theme_cls.bg_normal
+        #adaptive_height: True
+ #     spacing: "10dp"
+        
+        MDTextField:
+            id: dest
+            hint_text: "Destinataire"
+            icon_right:"email"
+            mode: "rectangle"
 
-    MDTextField:
-        id: dest
-        hint_text: "Destinataire"
-        mode: "rectangle"
+        MDTextField:
+            id: sujet
+            hint_text: "Sujet"
+            mode: "rectangle"
 
-    MDTextField:
-        id: sujet
-        hint_text: "Sujet"
-        mode: "rectangle"
-
-    MDTextField:
-        id: message
-        hint_text: "Message"
-        mode: "rectangle"
-        multiline: True
-        max_height: "200dp"
-    MDTextField:
-        id: fichier
-        hint_text: "Fichier joint (facultatif)"
-        mode: "rectangle"
-    #MDTextField:
-       # id: fichier
-        #hint_text: "Aucun fichier joint"
-        #mode: "rectangle"
-      #  multiline: True
-        #max_height: "200dp"
-    #MDLabel:
-       # id: fichier_label
-      #  text: "Aucun fichier joint"
-     #   halign: "center"
-    #    size_hint_y: None
-       # pos_hint_x: 25
-       # height: self.texture_size[1]
+        MDTextField:
+            id: message
+            hint_text: "Message"
+            icon_right:"pencil"
+            mode: "rectangle"
+            multiline: True
+            max_height: "200dp"
+        MDTextField:
+            id: fichier
+            icon_right:"folder"
+            hint_text: "Fichier joint (facultatif)"
+            mode: "rectangle"
+       
    
     #MDFillRoundFlatIconButton:
-    MDRectangleFlatIconButton:
-        icon: "paperclip"
-        icon_color:"white"
-        text: "Joindre un fichier"
-        text_color:"white"
-        md_bg_color:"blue"
-        size_hint:(0.98, 0.07)
-        pos_hint: {"center_x": .5}
-        on_release: app.ouvrir_fichiers()
+        MDRectangleFlatIconButton:
+            icon: "paperclip"
+            icon_color:"white"
+            text: "Joindre un fichier"
+            text_color:"white"
+            md_bg_color:"blue"
+            size_hint:(1, 0.07)
+            pos_hint: {"center_x": .5}
+            on_release: app.ouvrir_fichiers()
 
    # MDFillRoundFlatIconButton:
-    MDRectangleFlatIconButton:
-        id: btn
-        icon: "send"
-        icon_color:"white"
-        text: "Envoyer"
-        text_color:"white"
-        md_bg_color:"green"
-        size_hint:(0.98, 0.07)
-        pos_hint: {"center_x": .5}
-        on_release: app.envoyer()
-    MDRectangleFlatIconButton:
-        id: btnn
-        icon: "send"
-        icon_color:"white"
-        text: "Quitter"
-        text_color:"white"
-        md_bg_color:"green"
-        size_hint:(0.98, 0.07)
-        pos_hint: {"center_x": .5}
-        on_release: app.quitter()
+        MDRectangleFlatIconButton:
+            id: btn
+            icon: "send"
+            icon_color:"white"
+            text: "Envoyer"
+            text_color:"white"
+            md_bg_color:"green"
+            size_hint:(1, 0.07)
+            pos_hint: {"center_x": .5}
+            on_release: app.envoyer()
+        MDRectangleFlatIconButton:
+            id: btnn
+            icon: "send"
+            icon_color:"white"
+            text: "Quitter"
+            text_color:"white"
+            md_bg_color:"red"
+            size_hint:(1, 0.07)
+            pos_hint: {"center_x": .5}
+            on_release: app.quitter()
         
 
-    MDLabel:
-        id: statut
-        text: ""
-        halign: "center"
+        MDLabel:
+            id: statut
+            text: ""
+            halign: "center"
 """
 
 class GmailApp(MDApp):
     fichier = None
-
+    def changer_theme(self):
+        if self.theme_cls.theme_style == "Light":
+            self.theme_cls.theme_style = "Dark"
+        else:
+            self.theme_cls.theme_style = "Light"
     def build(self):
+      
         self.gestionnaire = MDFileManager(
             exit_manager=self.fermer_fichiers,
             select_path=self.choisir_fichier,
@@ -124,17 +120,9 @@ class GmailApp(MDApp):
                     Permission.WRITE_EXTERNAL_STORAGE,
                 ])
             except Exception:
-                pass  # Pydroid gère déjà l'accès aux fichiers
-    """
-    def on_start(self):
-        if platform == "android":
-            from android.permissions import request_permissions, Permission
-            request_permissions([
-                Permission.READ_EXTERNAL_STORAGE,
-                Permission.WRITE_EXTERNAL_STORAGE,
-            ])
-     """
-    # ---- Pièce jointe ----
+                pass  
+
+    
     def ouvrir_fichiers(self):
         if platform == "android":
             debut = "/storage/emulated/0"
@@ -145,14 +133,12 @@ class GmailApp(MDApp):
     def choisir_fichier(self, chemin):
         self.root.ids.fichier.text = chemin
         self.fermer_fichiers()
-        #self.fichier = chemin
-       # self.root.ids.fichier_label.text = "Fichier : " + os.path.basename(chemin)
-      #  self.fermer_fichiers()
+        
 
     def fermer_fichiers(self, *args):
         self.gestionnaire.close()
 
-    # ---- Envoi ----
+    
     def envoyer(self):
         ids = self.root.ids
         dest = ids.dest.text.strip()
@@ -171,7 +157,7 @@ class GmailApp(MDApp):
             args=(dest, sujet, message, fichier),
             daemon=True,
         ).start()
-        """
+        
     def envoyer(self):
         ids = self.root.ids
         dest = ids.dest.text.strip()
@@ -189,7 +175,7 @@ class GmailApp(MDApp):
             args=(dest, sujet, message, self.fichier),
             daemon=True,
         ).start()
-        """
+        
 
     def _envoyer_thread(self, dest, sujet, message, fichier):
         try:
@@ -211,9 +197,7 @@ class GmailApp(MDApp):
                         filename=os.path.basename(fichier),
                     )
 
-           # if fichier:
-               # mime, _ = mimetypes.guess_type(fichier)
-                #maintype, subtype = (mime or "application/octet-stream").split("/", 1)
+           
     
             with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as serveur:
                 serveur.login(GMAIL, MOT_DE_PASSE_APP)
