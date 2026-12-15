@@ -1,4 +1,4 @@
-name: Build APK
+name: compile APK
 
 on:
   push:
